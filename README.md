@@ -33,14 +33,18 @@ claude plugin install before-you-build --marketplace LunaLabsCo/before-you-build
 
 Turn on auto-update once: open `/plugin`, go to **Marketplaces**, choose `before-the-build`, and turn on **auto-update**. Claude Code then gets the latest version each time it starts.
 
-To update straight away, or if auto-update is off:
+### Updating by hand
+
+When this GitHub repo has been updated, run these two commands in Claude Code to get the new version straight away:
 
 ```
 /plugin marketplace update before-the-build
 /reload-plugins
 ```
 
-`/reload-plugins` on its own does not check for a new version. It only reloads the copy already on your computer.
+The first one downloads the latest version from GitHub. The second one loads it into your current session. Do this if auto-update is off, or if you don't want to wait for your next restart.
+
+`/reload-plugins` on its own does not check GitHub for a new version. It only reloads the copy already on your computer.
 
 ## Use
 
