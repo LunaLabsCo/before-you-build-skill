@@ -16,18 +16,53 @@ It is not an approval step, and the owner never has to wait to start.
 
 ## Install
 
-In Claude Code:
+### In the Claude desktop app
+
+You only do this once.
+
+**1. Open Plugins.** In the left sidebar, click **Plugins**.
+
+<img src="docs/images/1-plugins.png" alt="The Plugins item in the left sidebar" width="300">
+
+**2. Add a marketplace.** Click **Add** at the top right, then **Add marketplace**.
+
+<img src="docs/images/2-add-marketplace.png" alt="The Add menu with Add marketplace highlighted" width="340">
+
+**3. Choose Add from a repository.**
+
+<img src="docs/images/3-from-repository.png" alt="The Add marketplace window with Add from a repository highlighted" width="520">
+
+**4. Enter the address.** Paste this into the URL box:
+
+```
+https://github.com/LunaLabsCo/before-you-build-skill
+```
+
+Then click the **Use "https://github.com/LunaLabsCo/before-you-build-skill"** line below it.
+
+<img src="docs/images/4-enter-url.png" alt="The URL box with the repository address entered" width="520">
+
+**5. Install the plugin.** Find **before-you-build** in the new marketplace and install it.
+
+**6. Start a new Claude Code session.** The check is ready.
+
+### In Claude Code in a terminal
 
 ```
 /plugin marketplace add LunaLabsCo/before-you-build-skill
 /plugin install before-you-build@before-the-build
+/reload-plugins
 ```
 
-Or, from a terminal, one line does both:
+`/reload-plugins` turns the check on in your current session, so you don't need to restart.
+
+Or, from your shell, one line adds the marketplace and installs the plugin:
 
 ```sh
 claude plugin install before-you-build --marketplace LunaLabsCo/before-you-build-skill
 ```
+
+The desktop app and Claude Code in a terminal share the same plugins on one computer. Install it in one, and it's in the other too.
 
 ## Updates
 
@@ -48,7 +83,7 @@ The first one downloads the latest version from GitHub. The second one loads it 
 
 ## Use
 
-Before you start building, make an empty folder for the prototype, open Claude Code in it, and run:
+Before you start building, make an empty folder for the prototype. Open Claude Code in it. In the desktop app, that means starting a new session and choosing the folder. Then run:
 
 ```
 /before-you-build:tech-consult
