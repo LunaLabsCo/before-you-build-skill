@@ -66,7 +66,7 @@ Answer each with Yes, No, or Unsure. Every Yes or Unsure needs a short explanati
 Count only the questions that apply. A question is skipped only when the path is confirmed. If the path is undecided, every question applies. Use the first rule that matches.
 
 1. `schedule-check`: Any question with a schedule-check step (T1, T7) is Yes. Start building now. Check with tech before that step happens. Post the heads-up in the shared channel.
-2. `incomplete`: Any applicable question is unanswered. Start building now. Answer the missing questions before PID goes in or other people rely on it.
+2. `incomplete`: Any applicable question is unanswered, or a question with a schedule-check step (T1, T7) is Unsure. Start building now. Confirm the unsure or missing answers before PID goes in, before it connects to a tech-team system, or before other people rely on it.
 3. `go-ahead`: Anything else. Go ahead and build. Post the heads-up in the shared channel so tech knows what is coming. No reply is needed.
 
 - Every other Yes or Unsure is a note for tech in the heads-up, not a reason to stop. Unsure means not known yet.

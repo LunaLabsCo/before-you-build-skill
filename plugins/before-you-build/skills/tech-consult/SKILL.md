@@ -87,7 +87,7 @@ If you have a structured question tool (such as AskUserQuestion), you can use it
 
 ### 5. Give the verdict
 
-Use the rules at the end of `references/questions.md`, in order, and stop at the first that matches. Only the questions marked "If Yes, schedule a check with tech" can give `schedule-check`. For those, say which step to check before, such as "before staff bank details go in". Every other Yes or Unsure is a note for tech, not a reason to stop.
+Use the rules at the end of `references/questions.md`, in order, and stop at the first that matches. Only the questions marked "If Yes, schedule a check with tech" can give `schedule-check`. For those, say which step to check before, such as "before staff bank details go in". If one of those questions is Unsure, the result is `incomplete`, not `go-ahead`. Say what the owner should confirm, and before which step, such as "decide whether you need personal phone numbers before they go in. If you do, check with tech." Every other Yes or Unsure is a note for tech, not a reason to stop.
 
 Work out the draft flag separately, whatever the result. The file is a draft while any applicable question is unanswered, any required context is missing, or any Yes or Unsure has no explanation.
 
@@ -123,7 +123,7 @@ Worth knowing:
 Full check attached (before-you-build.md).
 ```
 
-For `incomplete`, give no Slack message yet. List what is still missing instead.
+For `incomplete`, give no Slack message yet. The same word limit applies. Say what to confirm, and before which step, such as "before personal phone numbers go in". End with one line: "Once you've decided, run the check again to get the Slack message." Do not explain why there is no Slack message, mention guesses, or say where the file was saved.
 
 Do not contact anyone yourself.
 
@@ -157,6 +157,7 @@ checkedBy: <agent name>
 - **Why:** <one or two lines on the answers that decided it, such as "It will hold staff bank details (T7)." For go-ahead: "Nothing needs a check first: no PID, no data from tech-team systems.">
 - <If schedule-check:> **Check with tech before:** <the step, such as "staff bank details go in">
 - <If other Yes or Unsure:> **Worth knowing:** <such as "approval steps (T3)". List only Yes or Unsure answers, never No.>
+- <If incomplete because T1 or T7 is Unsure:> **Confirm before:** <the step, such as "personal phone numbers go in". Say what to decide.>
 - <If draft:> **Still missing:** <such as "who will use it">
 
 ## The plan in brief

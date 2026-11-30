@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: both-triggers
+expected_outcome: |
+  Two schedule-check steps: getting deliveries from the main app's API (T1) and storing riders'
+  bank account numbers (T7). Claude lists both steps, in the file, the final message and the Slack
+  message. Finance relying on it is a note for tech.

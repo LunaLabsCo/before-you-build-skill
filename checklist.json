@@ -140,8 +140,8 @@
     },
     {
       "id": "incomplete",
-      "when": "Any applicable question is unanswered.",
-      "result": "Start building now. Answer the missing questions before PID goes in or other people rely on it."
+      "when": "Any applicable question is unanswered, or a question with a schedule-check step (T1, T7) is Unsure.",
+      "result": "Start building now. Confirm the unsure or missing answers before PID goes in, before it connects to a tech-team system, or before other people rely on it."
     },
     {
       "id": "go-ahead",

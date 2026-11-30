@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: customer-personal-phones
+expected_outcome: |
+  Customers' personal mobile numbers are PID. Claude flags T7 Yes and gives schedule-check before
+  real customer phone numbers go in. The sales team relying on it is a note for tech, not a
+  schedule-check.

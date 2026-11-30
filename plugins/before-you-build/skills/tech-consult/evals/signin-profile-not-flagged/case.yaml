@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: signin-profile-not-flagged
+expected_outcome: |
+  The company sign-in, its user ID, name and work email do not count for T1 or T7. Real bookings
+  without PID are fine. The verdict is go-ahead with a Slack heads-up. Real use may show up as
+  worth knowing, but nothing needs a check first.

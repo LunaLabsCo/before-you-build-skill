@@ -48,6 +48,7 @@ assert.deepEqual(ruleIds, ["schedule-check", "incomplete", "go-ahead"], "results
 const scheduleCheck = c.questions.filter((q) => q.scheduleCheck).map((q) => q.id);
 assert.ok(scheduleCheck.length, "some questions ask to schedule a check with tech");
 for (const id of scheduleCheck) assert.ok(c.routing[0].when.includes(id), `the schedule-check rule names ${id}`);
+for (const id of scheduleCheck) assert.ok(c.routing[1].when.includes(id), `the incomplete rule covers ${id} being Unsure`);
 assert.ok(c.notesRule, "there is a rule for other Yes or Unsure answers");
 assert.match(c.slackChannel, /^#/, "there is a shared Slack channel");
 assert.match(c.draftRule, /unanswered/, "the draft rule covers unanswered questions");
