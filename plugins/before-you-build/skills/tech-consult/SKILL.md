@@ -98,6 +98,7 @@ Work out the draft flag separately, whatever the result. The file is a draft whi
 Write it in the prototype's folder, using the template below. Change no other files.
 
 - If the folder is empty, that is fine. This becomes the first file of the project, and any agent that builds the prototype later can read it.
+- Fill in the owner. Use the name from the conversation. If there is none, run `git config user.name` and use that. If both are empty, leave it blank. Never ask the owner for it.
 - If you are clearly not in the prototype's folder, such as a home folder or a different project, ask the owner where to save it.
 
 The owner may share this file with the tech team, so write it for someone who has never seen the idea. Start with the verdict and why, then the plan in brief and data storage. The answers go last, as the working behind the verdict.
@@ -146,7 +147,7 @@ Do not contact anyone yourself.
 checklist: before-you-build
 checklistVersion: <the version number in references/questions.md>
 title: <short title, worked out from the idea>
-owner: <owner, or blank if not known>
+owner: <from the conversation, else git config user.name, else blank>
 stage: <idea | plan | building>
 path: <A | B | undecided>
 usage: <demo | trial | working_tool>

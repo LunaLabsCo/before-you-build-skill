@@ -16,7 +16,7 @@
       "id": "owner",
       "label": "Prototype owner",
       "required": false,
-      "prompt": "The person responsible. Fill it in if you already know, such as from the conversation or git config. Do not ask. The Slack post shows who sent it."
+      "prompt": "The person responsible. Use the name from the conversation. If there is none, run `git config user.name` and use that. If both are empty, leave it blank. Never ask."
     },
     {
       "id": "purpose",

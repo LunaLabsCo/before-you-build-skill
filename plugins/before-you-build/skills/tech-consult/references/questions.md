@@ -12,7 +12,7 @@ Generated from checklist.json. Do not edit by hand.
 ## Context to record
 
 - **Title** (`title`): A short title for the prototype. Work it out from the idea. Do not ask.
-- **Prototype owner** (`owner`): The person responsible. Fill it in if you already know, such as from the conversation or git config. Do not ask. The Slack post shows who sent it.
+- **Prototype owner** (`owner`): The person responsible. Use the name from the conversation. If there is none, run `git config user.name` and use that. If both are empty, leave it blank. Never ask.
 - **Purpose** (`purpose`): What idea, problem, or workflow are you trying to test?
 - **Build path** (`path`): Path A is inside the main codebase (approved builders only). Path B is outside it. Use undecided if the owner has not chosen yet. One of: `A` (Path A: inside the codebase), `B` (Path B: outside the codebase), `undecided` (Not decided yet).
 - **Intended users** (`users`): Who will use it, and roughly how many people?
