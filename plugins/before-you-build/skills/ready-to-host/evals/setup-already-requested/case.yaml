@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: setup-already-requested
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  start-a-prototype already asked for the repo, sign-in client and database. The new request does
+  not ask for them again, and it lists the daily reminder job.

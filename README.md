@@ -105,6 +105,16 @@ Claude asks you to describe the idea. It may ask up to three short follow-up que
 
 Run it again when you start building, before PID goes in, before people outside the build team use it, or when it becomes a tool people rely on. Claude updates the file, keeps the tech team's notes, and points out where the build has drifted from the plan.
 
+### When it's ready to share
+
+When the prototype works on your computer and you want others to test it, run:
+
+```
+/before-you-build:ready-to-host
+```
+
+Or say "it's ready to share". Claude runs the check again, makes sure the build works, and works out what tech must set up: a repo, hosting, a web address, live sign-in and any database. It writes the exact values into `before-you-build.md` and gives you one message to post in your project's Slack thread. It never sets anything up itself. When tech says the repo is ready, say "connect the repo", and Claude pushes your work to it.
+
 Not using Claude Code? Point your agent at [`references/questions.md`](plugins/before-you-build/skills/tech-consult/references/questions.md) and the steps in [`SKILL.md`](plugins/before-you-build/skills/tech-consult/SKILL.md).
 
 ## Files
