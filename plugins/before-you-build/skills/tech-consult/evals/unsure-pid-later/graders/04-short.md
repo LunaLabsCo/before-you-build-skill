@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Not counting any Slack message to copy, the final message is short, under about 120 words.
+The final message starts with the verdict. Not counting the Slack message to copy or the line saying where to post it, the note is short, under about 120 words.

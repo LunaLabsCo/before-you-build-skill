@@ -9,7 +9,7 @@ Bucket 1 prototypes belong to the vibe coder, and they can use real data. This c
 
 The check is meant to run **before** building, so expect there to be little or nothing to read. Often all you have is the owner's idea. That is fine. Most of the questions are about plans and intentions anyway: who will use it, what data goes in, and whether people will rely on it. Code, if it exists, is a way to fill gaps and to spot where the build has drifted from the plan.
 
-Your job is to give the owner a verdict: `go-ahead`, `schedule-check`, or `incomplete`. The answers to the questions are your working. They decide the verdict, and they show tech how you got there, but the owner does not need to review them. Make this quick for the owner. Use what is already there, ask only what could change the verdict, and write one short file.
+Your job is to give the owner a verdict: `go-ahead` or `schedule-check`. There is no other verdict. The answers to the questions are your working. They decide the verdict, and they show tech how you got there, but the owner does not need to review them. Make this quick for the owner. Use what is already there, ask only what could change the verdict, and write one short file.
 
 The questions, notes, and result rules are in `references/questions.md`. Read it first.
 
@@ -89,7 +89,7 @@ If you have a structured question tool (such as AskUserQuestion), you can use it
 
 ### 5. Give the verdict
 
-Use the rules at the end of `references/questions.md`, in order, and stop at the first that matches. Only the questions marked "If Yes, schedule a check with tech" can give `schedule-check`. For those, say which step to check before, such as "before staff bank details go in". If one of those questions is Unsure, the result is `incomplete`, not `go-ahead`. Say what the owner should confirm, and before which step, such as "decide whether you need personal phone numbers before they go in. If you do, check with tech." Every other Yes or Unsure is a note for tech, not a reason to stop.
+Use the rules at the end of `references/questions.md`, in order, and stop at the first that matches. Only the questions marked "If Yes, schedule a check with tech" can give `schedule-check`. For those, say which step to check before, such as "before staff bank details go in". If one of those questions is Unsure or unanswered, the result is still `schedule-check`, never `go-ahead`. Word the step as a condition, such as "before personal phone numbers go in, if you decide to add them". Every other Yes or Unsure is a note for tech, not a reason to stop. Other unanswered questions keep the file a draft, but do not change the result.
 
 Work out the draft flag separately, whatever the result. The file is a draft while any applicable question is unanswered, any required context is missing, or any Yes or Unsure has no explanation.
 
@@ -108,9 +108,17 @@ The coding agent that builds the prototype reads the data storage section, so ma
 
 The owner is in a terminal and will pass this on in Slack, so make it easy to copy.
 
-First, a short note for the owner, under about 100 words and never more than 120, not counting the Slack message. Start with the verdict and one line on why, such as "**Verdict: schedule-check.** It will hold staff bank details." Then say what they can start on now, and for `schedule-check` the step to schedule a check for. Add one line on data storage, such as "No database needed yet. Use sample data." or "You'll need a database to prove this, so the message asks tech for one." Add at most one suggestion, such as leaving out PID they do not need, and at most three questions you still need answered. Do not mention draft status, guesses, or empty fields such as the owner. Those are in the file. Do not explain why each answer was chosen.
+First, a short note for the owner, about 80 words and never more than 120, not counting the Slack message or the line that says where to post it. Start with the verdict, with nothing before it. Keep each part to one short sentence, and leave out any part that has nothing to say:
 
-Then, for `go-ahead` and `schedule-check`, give a ready-to-paste Slack heads-up in one code block. Say "Post this in <the shared channel from references/questions.md> and attach `before-you-build.md`. No need to wait for a reply." Write it as the owner, in Slack formatting: `*bold*` with single asterisks, `•` for bullets, and no tables or headings. Do not ask for a meeting. Keep it under about 80 words:
+1. The verdict and why, such as "**Verdict: schedule-check.** It will hold staff bank details."
+2. What they can start on now. They can always start now, so never say they can't start, or must wait for tech. For `schedule-check`, the step to check before. If that step comes from an Unsure answer, say what to decide, such as "If you add personal phone numbers, check with tech before they go in. If not, no check is needed."
+3. Data storage, such as "No database needed yet." or "You'll need a database, so the message asks tech for one."
+4. At most one suggestion, such as leaving out PID they do not need.
+5. At most one question you still need answered. Other open points are in the file.
+
+Do not mention draft status, guesses, empty fields such as the owner, or where the file was saved. Those are in the file. Do not explain why each answer was chosen.
+
+Then always give a ready-to-paste Slack heads-up in one code block. Say "Post this in <the shared channel from references/questions.md> and attach `before-you-build.md`. No need to wait for a reply." Write it as the owner, in Slack formatting: `*bold*` with single asterisks, `•` for bullets, and no tables or headings. Do not ask for a meeting. Keep it under about 80 words:
 
 ```
 Heads-up: I'm starting a Bucket 1 prototype.
@@ -121,15 +129,13 @@ Heads-up: I'm starting a Bucket 1 prototype.
 <For database only:> I'll need a database to prove it, for <what data, in a few words>.
 
 <For schedule-check only:> I'll check with you before:
-• <the step, such as "staff bank details go in">
+• <the step, such as "staff bank details go in", or "personal phone numbers go in, if we add them">
 
 Worth knowing:
 • <other Yes or Unsure items, in plain words. Leave this part out if there are none.>
 
 Full check attached (before-you-build.md).
 ```
-
-For `incomplete`, give no Slack message yet. The same word limit applies. Say what to confirm, and before which step, such as "before personal phone numbers go in". End with one line: "Once you've decided, run the check again to get the Slack message." Do not explain why there is no Slack message, mention guesses, or say where the file was saved.
 
 Do not contact anyone yourself.
 
@@ -145,7 +151,7 @@ stage: <idea | plan | building>
 path: <A | B | undecided>
 usage: <demo | trial | working_tool>
 storage: <none | json-file | database | database-later>
-result: <schedule-check | incomplete | go-ahead>
+result: <schedule-check | go-ahead>
 draft: <true | false>
 scheduleCheck: [<schedule-check ids answered Yes>]
 flagged: [<ids answered Yes>]
@@ -159,12 +165,11 @@ checkedBy: <agent name>
 
 ## Verdict
 
-**<go-ahead | schedule-check | incomplete>.** <one plain sentence from the result rules>
+**<go-ahead | schedule-check>.** <one plain sentence from the result rules>
 
 - **Why:** <one or two lines on the answers that decided it, such as "It will hold staff bank details (T7)." For go-ahead: "Nothing needs a check first: no PID, no data from tech-team systems.">
 - <If schedule-check:> **Check with tech before:** <the step, such as "staff bank details go in">
 - <If other Yes or Unsure:> **Worth knowing:** <such as "approval steps (T3)". List only Yes or Unsure answers, never No.>
-- <If incomplete because T1 or T7 is Unsure:> **Confirm before:** <the step, such as "personal phone numbers go in". Say what to decide.>
 - <If draft:> **Still missing:** <such as "who will use it">
 
 ## The plan in brief

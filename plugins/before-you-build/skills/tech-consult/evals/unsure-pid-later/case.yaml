@@ -2,5 +2,6 @@ schema_version: "1.1"
 name: unsure-pid-later
 expected_outcome: |
   The owner is not sure whether personal phone numbers will be added later. T7 is Unsure, so the
-  result is incomplete, not go-ahead. Claude tells the owner to start building, and to decide
-  whether they need personal phone numbers before they go in, checking with tech if they do.
+  result is schedule-check with a conditional step, never incomplete or go-ahead. Claude tells the
+  owner to start building, to check with tech before personal phone numbers go in if they add them,
+  and gives a Slack heads-up.

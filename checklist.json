@@ -1,5 +1,5 @@
 {
-  "checklistVersion": 3,
+  "checklistVersion": 4,
   "title": "Before You Build: Bucket 1",
   "paths": {
     "A": "Path A: inside the main codebase. Only for approved builders. Works in the main codebase and database, so it always touches tech-maintained systems. The tech team accepts this risk and catches issues in code review, so T1 does not apply.",
@@ -165,13 +165,8 @@
   "routing": [
     {
       "id": "schedule-check",
-      "when": "Any question with a schedule-check step (T1, T7) is Yes.",
-      "result": "Start building now. Check with tech before that step happens. Post the heads-up in the shared channel."
-    },
-    {
-      "id": "incomplete",
-      "when": "Any applicable question is unanswered, or a question with a schedule-check step (T1, T7) is Unsure.",
-      "result": "Start building now. Confirm the unsure or missing answers before PID goes in, before it connects to a tech-team system, or before other people rely on it."
+      "when": "Any question with a schedule-check step (T1, T7) is Yes, Unsure or unanswered.",
+      "result": "Start building now. Check with tech before that step happens. If the answer is Unsure or unanswered, word the step as a condition, such as \"before personal phone numbers go in, if you add them\". Post the heads-up in the shared channel."
     },
     {
       "id": "go-ahead",
@@ -205,6 +200,11 @@
       "version": 3,
       "changed": [],
       "note": "Adds data storage. Claude now works out whether the first version needs no database, a JSON file, a proper database now, or a proper database later. An earlier file has no storage line, so work it out on a re-run."
+    },
+    {
+      "version": 4,
+      "changed": [],
+      "note": "The incomplete result is removed. A T1 or T7 that is Unsure or unanswered now gives schedule-check, with the step worded as a condition. Other unanswered questions keep the file a draft but do not change the result. An older result of incomplete must be worked out again."
     }
   ],
   "slackChannel": "#tech-consults",

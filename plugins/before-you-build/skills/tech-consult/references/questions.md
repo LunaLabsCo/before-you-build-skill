@@ -2,7 +2,7 @@
 
 Generated from checklist.json. Do not edit by hand.
 
-**Checklist version: 3.** Write this number in the output file.
+**Checklist version: 4.** Write this number in the output file.
 
 ## Build paths
 
@@ -89,9 +89,8 @@ Work out how the first version should keep its data, and pick one option. Work i
 
 Count only the questions that apply. A question is skipped only when the path is confirmed. If the path is undecided, every question applies. Use the first rule that matches.
 
-1. `schedule-check`: Any question with a schedule-check step (T1, T7) is Yes. Start building now. Check with tech before that step happens. Post the heads-up in the shared channel.
-2. `incomplete`: Any applicable question is unanswered, or a question with a schedule-check step (T1, T7) is Unsure. Start building now. Confirm the unsure or missing answers before PID goes in, before it connects to a tech-team system, or before other people rely on it.
-3. `go-ahead`: Anything else. Go ahead and build. Post the heads-up in the shared channel so tech knows what is coming. No reply is needed.
+1. `schedule-check`: Any question with a schedule-check step (T1, T7) is Yes, Unsure or unanswered. Start building now. Check with tech before that step happens. If the answer is Unsure or unanswered, word the step as a condition, such as "before personal phone numbers go in, if you add them". Post the heads-up in the shared channel.
+2. `go-ahead`: Anything else. Go ahead and build. Post the heads-up in the shared channel so tech knows what is coming. No reply is needed.
 
 - Every other Yes or Unsure is a note for tech in the heads-up, not a reason to stop. Unsure means not known yet.
 - The file is a draft while any applicable question is unanswered, any required context field is empty, or any Yes or Unsure answer has no explanation. The owner field is optional and never makes the file a draft.
@@ -106,3 +105,4 @@ If an earlier before-you-build.md has an older checklist version, ask again ever
 - **Version 1.** Questions changed: none. First version.
 - **Version 2.** Questions changed: T4, T6, T7. Questions removed: T2, T8. T2 (private real data) is merged into T7, and T7 now asks only about PID. Claude now works out T6. T4 now counts only other people relying on it. T8 (outside people, messages, payments, costs) is removed, because most apps are internal. The results are now schedule-check, incomplete, and go-ahead. Older results of consult, clarify, or proceed must be worked out again.
 - **Version 3.** Questions changed: none. Adds data storage. Claude now works out whether the first version needs no database, a JSON file, a proper database now, or a proper database later. An earlier file has no storage line, so work it out on a re-run.
+- **Version 4.** Questions changed: none. The incomplete result is removed. A T1 or T7 that is Unsure or unanswered now gives schedule-check, with the step worded as a condition. Other unanswered questions keep the file a draft but do not change the result. An older result of incomplete must be worked out again.

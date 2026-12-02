@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: vendor-tracker-unsure
+expected_outcome: |
+  A vendor spend and renewal tracker where the owner is unsure about two triggers. They don't know
+  which vendor billing accounts tech runs (T1), or whether a live accounting connection could reach
+  personal details (T7). Both stay Unsure, never No. The result is schedule-check with two
+  conditional steps, never incomplete or go-ahead. The owner can start now. Storage is not a JSON
+  file, because data loss and PID are unsure and the reminders need hosting.
