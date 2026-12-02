@@ -63,6 +63,8 @@ The `Evidence` line on each question says whether it can usually be read from th
 
 **Check that PID is really needed.** When the owner says the prototype will hold PID, ask what it needs each piece for. Owners often say yes just to be safe. If the purpose does not need it, make one friendly suggestion: say what the prototype actually needs, and offer to leave the rest out, or use a safer option such as the sign-in user ID, a link to the system that already holds it, or only the last 4 digits. Mention that this also removes the check with tech. Keep it to one or two sentences. Do not tell them off, or explain the risks of PID. If they agree, answer No and note what was left out. If they still want it, or you cannot ask, answer Yes, and in "Why" say whether the purpose seems to need it.
 
+**Work out data storage.** Use the "Data storage" section of `references/questions.md` to pick one of `none`, `json-file`, `database` or `database-later`. Work it out yourself, never ask. It does not change the verdict.
+
 Some questions are skipped for a confirmed build path. `references/questions.md` marks them. If the path is undecided, answer every question, because skipping one on a guess could hide a real dependency.
 
 ### 4. Ask only what could change the verdict
@@ -98,13 +100,15 @@ Write it in the prototype's folder, using the template below. Change no other fi
 - If the folder is empty, that is fine. This becomes the first file of the project, and any agent that builds the prototype later can read it.
 - If you are clearly not in the prototype's folder, such as a home folder or a different project, ask the owner where to save it.
 
-The owner may share this file with the tech team, so write it for someone who has never seen the idea. Start with the verdict and why, then the plan in brief. The answers go last, as the working behind the verdict.
+The owner may share this file with the tech team, so write it for someone who has never seen the idea. Start with the verdict and why, then the plan in brief and data storage. The answers go last, as the working behind the verdict.
+
+The coding agent that builds the prototype reads the data storage section, so make its "what to build" fit this idea. For `json-file`, name the lists and fields the file should have, and always end with "Move to a proper database before it is hosted online.", even if hosting is not planned.
 
 ### 7. Tell the owner
 
 The owner is in a terminal and will pass this on in Slack, so make it easy to copy.
 
-First, a short note for the owner, under about 100 words and never more than 120, not counting the Slack message. Start with the verdict and one line on why, such as "**Verdict: schedule-check.** It will hold staff bank details." Then say what they can start on now, and for `schedule-check` the step to schedule a check for. Add at most one suggestion, such as leaving out PID they do not need, and at most three questions you still need answered. Do not mention draft status, guesses, or empty fields such as the owner. Those are in the file. Do not explain why each answer was chosen.
+First, a short note for the owner, under about 100 words and never more than 120, not counting the Slack message. Start with the verdict and one line on why, such as "**Verdict: schedule-check.** It will hold staff bank details." Then say what they can start on now, and for `schedule-check` the step to schedule a check for. Add one line on data storage, such as "No database needed yet. Use sample data." or "You'll need a database to prove this, so the message asks tech for one." Add at most one suggestion, such as leaving out PID they do not need, and at most three questions you still need answered. Do not mention draft status, guesses, or empty fields such as the owner. Those are in the file. Do not explain why each answer was chosen.
 
 Then, for `go-ahead` and `schedule-check`, give a ready-to-paste Slack heads-up in one code block. Say "Post this in <the shared channel from references/questions.md> and attach `before-you-build.md`. No need to wait for a reply." Write it as the owner, in Slack formatting: `*bold*` with single asterisks, `•` for bullets, and no tables or headings. Do not ask for a meeting. Keep it under about 80 words:
 
@@ -112,7 +116,9 @@ Then, for `go-ahead` and `schedule-check`, give a ready-to-paste Slack heads-up 
 Heads-up: I'm starting a Bucket 1 prototype.
 
 *<Title>*: <the plan in brief, one or two sentences>
-*Path:* <A / B / undecided> · *Use:* <demo / trial / working tool>
+*Path:* <A / B / undecided> · *Use:* <demo / trial / working tool> · *Data:* <No database / JSON file for now / Database needed now / Database later>
+
+<For database only:> I'll need a database to prove it, for <what data, in a few words>.
 
 <For schedule-check only:> I'll check with you before:
 • <the step, such as "staff bank details go in">
@@ -138,6 +144,7 @@ owner: <owner, or blank if not known>
 stage: <idea | plan | building>
 path: <A | B | undecided>
 usage: <demo | trial | working_tool>
+storage: <none | json-file | database | database-later>
 result: <schedule-check | incomplete | go-ahead>
 draft: <true | false>
 scheduleCheck: [<schedule-check ids answered Yes>]
@@ -163,6 +170,12 @@ checkedBy: <agent name>
 ## The plan in brief
 
 <Two to four plain sentences, in the owner's words where you can: what it is, who will use it, and what it does. This gives tech a sense of what is coming, even if the plan changes later.>
+
+## Data storage
+
+**<No database | JSON file for now | Proper database now | Proper database later>** (`<none | json-file | database | database-later>`). <One line on why.>
+
+<What to build, from references/questions.md, fitted to this idea. For json-file, name the lists and fields, and end with the line about moving to a database before hosting. For database-later, say what would trigger the request, such as "when it moves to a trial with real users".>
 
 ## Context
 
@@ -191,6 +204,7 @@ The answers behind the verdict.
 
 - you start building, if this check was done at the idea stage
 - PID goes in
+- it needs a database it does not have yet
 - people outside the build team start using it
 - it becomes a tool people rely on
 - the build path changes

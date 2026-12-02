@@ -40,6 +40,12 @@ for (const v of c.changes) {
   for (const id of v.removed || []) assert.ok(!ids.includes(id), `removed question ${id} is gone`);
 }
 
+// Data storage.
+assert.deepEqual(c.storage.options.map((o) => o.value), ["none", "json-file", "database", "database-later"], "storage options are none, json-file, database, database-later");
+for (const o of c.storage.options) assert.ok(o.label && o.when && o.build, `storage option ${o.value} is complete`);
+assert.ok(c.storage.prompt && c.storage.rule, "storage has a prompt and a rule");
+for (const o of c.storage.options) assert.ok(skill.includes(o.value), `SKILL.md template lists the "${o.value}" storage option`);
+
 // Result rules. Order comes from the JSON. These four are named in SKILL.md, so they must exist.
 const ruleIds = c.routing.map((r) => r.id);
 assert.equal(new Set(ruleIds).size, ruleIds.length, "result ids are unique");
