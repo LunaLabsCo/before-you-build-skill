@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: storage-pid-not-json
+expected_outcome: |
+  A tiny tool that holds home addresses must not use a JSON file, even though it is small.

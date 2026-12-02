@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: storage-database-later
+expected_outcome: |
+  A demo now that becomes a trial later gets database-later, with the trigger named and no database requested yet.

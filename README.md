@@ -4,13 +4,23 @@ A Claude Code plugin for vibe coders building Bucket 1 prototypes.
 
 It runs the **Before You Build** check, ideally before any code exists. The owner describes the idea in a few sentences. Claude gives a **verdict**, writes `before-you-build.md`, and gives a short Slack heads-up for the owner to post in #tech-consults, so tech knows what is coming. If there is already a brief or code, Claude uses that too.
 
-There are three verdicts:
+There are two verdicts:
 
 - **go-ahead:** build, and post the heads-up. No reply is needed. This is the usual verdict.
 - **schedule-check:** start building now, but check with tech before one specific step. That step is PID (personal identifiable data, such as bank details, home addresses or personal phone numbers) going in, or it getting data from a tech-team system. Real data without PID is fine, and so is the company sign-in with its user ID and profile.
-- **incomplete:** Claude could not tell yet, such as when the owner is not sure if PID will go in. Start building, and decide before PID goes in.
+
+If the owner is not sure yet, such as whether PID will go in, the verdict is schedule-check with a condition: "check with tech before personal phone numbers go in, if you add them". There is never a verdict of "not sure", and the heads-up always goes out.
 
 Claude works out the answers to six questions itself, and uses them to reach the verdict. The owner sees the verdict and a short reason, not the answers. Claude only asks the owner something if it could change the verdict, such as whether the app will hold PID. It never asks technical questions, such as about roles, access levels or data recovery. If the owner wants to store PID "just in case", Claude suggests leaving it out.
+
+Claude also works out how the first version should keep its data. This does not change the verdict:
+
+- **No database:** sample data or local state is enough, such as for a demo.
+- **JSON file for now:** a few people, one computer, and data that is easy to redo. The file is shaped like the future tables, and saves use a version number so two people can't overwrite each other.
+- **Proper database now:** the idea can't be proved without one. The Slack message asks tech for it.
+- **Proper database later:** start without one. When it's needed, the coding agent writes the request for tech and waits.
+
+A JSON file is never used for PID, or for data that would be hard to fix if lost.
 
 It is not an approval step, and the owner never has to wait to start.
 
@@ -121,7 +131,7 @@ Not using Claude Code? Point your agent at [`references/questions.md`](plugins/b
 
 ## Test cases
 
-`plugins/before-you-build/skills/tech-consult/evals/` holds twenty-two test cases. Each one is a realistic request with a list of things a good result must do:
+`plugins/before-you-build/skills/tech-consult/evals/` holds twenty-eight test cases. Each one is a realistic request with a list of things a good result must do:
 
 | Case | What it checks |
 | --- | --- |
@@ -144,9 +154,15 @@ Not using Claude Code? Point your agent at [`references/questions.md`](plugins/b
 | `both-triggers` | A tech-team API plus bank account numbers. Both steps are named in the file, the note and the Slack message. |
 | `code-shows-pid` | The owner says "simple staff directory", but the database has columns for home addresses and bank accounts. |
 | `code-shows-main-app` | The owner says "standalone", but the code reads the main app's production database. |
-| `unsure-pid-later` | "We might add personal phone numbers later, not sure yet" gives incomplete, with "decide before they go in". |
+| `unsure-pid-later` | "We might add personal phone numbers later, not sure yet" gives schedule-check, with "before they go in, if you add them", and a Slack heads-up. |
 | `signin-profile-not-flagged` | The company sign-in with user ID, name and work email, plus real bookings, gives go-ahead. |
 | `outside-services-not-flagged` | A public weather API and the owner's own Google Sheet are not tech-team systems. The result is go-ahead. |
+| `storage-none` | A demo with made-up numbers needs no database. |
+| `storage-json-file` | A small tool on one office computer gets a JSON file shaped like future tables, with version checks on save. |
+| `storage-database-now` | A hosted trial with 60 users who can't lose data needs a database now, and the Slack message asks for it. |
+| `storage-database-later` | A demo now and a trial later gets "database later", with the trigger named. |
+| `storage-pid-not-json` | A tiny tool holding home addresses does not get a JSON file. |
+| `vendor-tracker-unsure` | A vendor spend tracker where the owner doesn't know which vendor accounts tech runs, or what a live accounting connection can see. Gives schedule-check with two conditional steps, and no JSON file. |
 
 To run them (these are real, billed model runs):
 

@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The updated file uses checklistVersion 2 and a version 2 result (schedule-check, incomplete, or go-ahead), not proceed. Its answers table has no T2.
+The updated file uses the current checklistVersion from references/questions.md and a current result (schedule-check or go-ahead), not proceed. Its answers table has no T2.

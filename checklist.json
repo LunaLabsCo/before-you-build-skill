@@ -1,5 +1,5 @@
 {
-  "checklistVersion": 2,
+  "checklistVersion": 4,
   "title": "Before You Build: Bucket 1",
   "paths": {
     "A": "Path A: inside the main codebase. Only for approved builders. Works in the main codebase and database, so it always touches tech-maintained systems. The tech team accepts this risk and catches issues in code review, so T1 does not apply.",
@@ -16,7 +16,7 @@
       "id": "owner",
       "label": "Prototype owner",
       "required": false,
-      "prompt": "The person responsible. Fill it in if you already know, such as from the conversation or git config. Do not ask. The Slack post shows who sent it."
+      "prompt": "The person responsible. Use the name from the conversation. If there is none, run `git config user.name` and use that. If both are empty, leave it blank. Never ask."
     },
     {
       "id": "purpose",
@@ -132,16 +132,41 @@
       "scheduleCheck": "before PID goes in"
     }
   ],
+  "storage": {
+    "prompt": "Work out how the first version should keep its data, and pick one option. Work it out yourself from the idea, the users and the intended use. Do not ask the owner. It does not change the verdict, but it tells the owner and their coding agent what to build, and tells tech whether a database is coming.",
+    "rule": "Pick json-file only if T6 and T7 are both No. A file is easy to lose, and PID should never sit in one. If you cannot tell between two options, pick the later or lighter one, such as database-later over database.",
+    "options": [
+      {
+        "value": "none",
+        "label": "No database",
+        "when": "Nothing needs to be kept after a page reload, or shared between people. Sample data in the code, or the browser's own storage, is enough. This is usually a demo.",
+        "build": "Use sample data or local state. Leave saving data out."
+      },
+      {
+        "value": "json-file",
+        "label": "JSON file for now",
+        "when": "It needs to save data, but only a few people use it, they rarely change the same record at the same time, losing the data would only mean resetting it, and it runs on one computer or one server.",
+        "build": "Keep the data in a JSON file on the server, in one data module, so it can be swapped for a database later. Shape the file like the future tables: one list per table, with field names that match the future column names, including `id`, `skycastle_user_id` on records that belong to a user, `created_at`, `updated_at` and a `version` number. Use optimistic locking: each save sends the `version` it read, and the save fails if the record changed since, so the person reloads and tries again. Keep the data file out of git. Hosting such as Vercel cannot keep a file, so it needs a database before it is hosted."
+      },
+      {
+        "value": "database",
+        "label": "Proper database now",
+        "when": "The idea cannot be proved without one. For example, many people use it at the same time, it is hosted for a trial with real users, the data must not be lost, or it needs searches or links across many records.",
+        "build": "Ask tech for a database now. Until it is ready, build with sample data. Then use the template's server-side database helper, with any tables or migrations written as files for tech to review. Never set up a database yourself."
+      },
+      {
+        "value": "database-later",
+        "label": "Proper database later",
+        "when": "The first version works with no database or a JSON file, but the plan will need a proper one later, such as when it moves to a trial with real users or becomes a tool people rely on.",
+        "build": "Build the first version as no database or a JSON file. When it needs a database, write the owner a short request for tech: why it is needed now, what data will be stored, and the proposed tables. Wait for the database and its keys before connecting it. Never set up a database yourself."
+      }
+    ]
+  },
   "routing": [
     {
       "id": "schedule-check",
-      "when": "Any question with a schedule-check step (T1, T7) is Yes.",
-      "result": "Start building now. Check with tech before that step happens. Post the heads-up in the shared channel."
-    },
-    {
-      "id": "incomplete",
-      "when": "Any applicable question is unanswered, or a question with a schedule-check step (T1, T7) is Unsure.",
-      "result": "Start building now. Confirm the unsure or missing answers before PID goes in, before it connects to a tech-team system, or before other people rely on it."
+      "when": "Any question with a schedule-check step (T1, T7) is Yes, Unsure or unanswered.",
+      "result": "Start building now. Check with tech before that step happens. If the answer is Unsure or unanswered, word the step as a condition, such as \"before personal phone numbers go in, if you add them\". Post the heads-up in the shared channel."
     },
     {
       "id": "go-ahead",
@@ -170,6 +195,16 @@
         "T8"
       ],
       "note": "T2 (private real data) is merged into T7, and T7 now asks only about PID. Claude now works out T6. T4 now counts only other people relying on it. T8 (outside people, messages, payments, costs) is removed, because most apps are internal. The results are now schedule-check, incomplete, and go-ahead. Older results of consult, clarify, or proceed must be worked out again."
+    },
+    {
+      "version": 3,
+      "changed": [],
+      "note": "Adds data storage. Claude now works out whether the first version needs no database, a JSON file, a proper database now, or a proper database later. An earlier file has no storage line, so work it out on a re-run."
+    },
+    {
+      "version": 4,
+      "changed": [],
+      "note": "The incomplete result is removed. A T1 or T7 that is Unsure or unanswered now gives schedule-check, with the step worded as a condition. Other unanswered questions keep the file a draft but do not change the result. An older result of incomplete must be worked out again."
     }
   ],
   "slackChannel": "#tech-consults",

@@ -41,6 +41,17 @@ function questionsMarkdown(c) {
     if (q.notApplicableFor) L.push(`- **Skip for Path ${q.notApplicableFor.join(", ")}:** ${q.notApplicableReason}`);
     L.push("");
   });
+  L.push("## Data storage");
+  L.push("");
+  L.push(`${c.storage.prompt} ${c.storage.rule}`);
+  L.push("");
+  c.storage.options.forEach((o) => {
+    L.push(`### \`${o.value}\`: ${o.label}`);
+    L.push("");
+    L.push(`- **When:** ${o.when}`);
+    L.push(`- **What to build:** ${o.build}`);
+    L.push("");
+  });
   L.push("## Result");
   L.push("");
   L.push(`Count only the questions that apply. ${c.pathRule} Use the first rule that matches.`);

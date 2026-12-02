@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: storage-json-file
+expected_outcome: |
+  A small tool for four people, run on one office computer, with easy-to-redo data, gets a JSON file shaped like future tables, with optimistic locking.

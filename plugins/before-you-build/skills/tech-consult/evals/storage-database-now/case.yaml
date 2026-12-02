@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: storage-database-now
+expected_outcome: |
+  A hosted trial with 60 users who must not lose data needs a proper database now, and the Slack message asks tech for one.
