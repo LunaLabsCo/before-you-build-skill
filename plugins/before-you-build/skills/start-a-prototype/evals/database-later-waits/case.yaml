@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: database-later-waits
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The check says storage is database-later. Claude does not ask tech for a database yet, but says
+  one will be needed when it moves to a trial.
