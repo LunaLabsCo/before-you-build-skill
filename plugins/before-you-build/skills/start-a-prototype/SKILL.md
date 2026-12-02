@@ -1,11 +1,13 @@
 ---
 name: start-a-prototype
-description: Start a new prototype from the team's starter template. It checks the owner can reach the template on GitHub, downloads it to their computer, fills in the template's paperwork, gets the starter running, and writes one Slack message asking the tech team for the repo and services the prototype needs. Use this whenever someone says "start a prototype", "new prototype", "set up my project", "use the blueprint" or "use the template", or is about to begin building a prototype the team has a starter template for.
+description: Start a new prototype from the team's starter kit, a monorepo template. It checks the owner can reach the template on GitHub, downloads it to their computer, fills in the template's paperwork, gets the starter running, and writes one Slack message asking the tech team for the repo and services the prototype needs. Use this whenever someone says "start a prototype", "new prototype", "set up my project", "use the blueprint" or "use the template", or is about to begin building a prototype the team has a starter template for.
 ---
 
 # Start a prototype
 
-Your job is to take the owner from an idea to a copy of the team's starter template, running on their computer. Then the tech team gets one clear request for the repo and services it needs.
+Your job is to take the owner from an idea to a copy of the team's starter kit, running on their computer. Then the tech team gets one clear request for the repo and services it needs.
+
+The starter kit is a monorepo template. The owner clones it into a new project of their own and builds there. They never work in the template itself. The prototype lives in the one app folder the template names, such as `apps/web`, so that later the tech team can lift that app on its own into the production repo, which uses the same layout.
 
 The owner is usually not technical. Do the work for them, explain each click in plain words, and never ask technical questions. They may be talking to you from the Claude app or their phone, with the session running on their computer.
 
@@ -17,8 +19,8 @@ The template knows the company's rules. This skill does not. Everything company-
 
 Look for `before-you-build.md` in the conversation or the current folder.
 
-- **If there is one,** use it. It has the title, the plan in brief and the verdict.
-- **If there is none,** suggest running it first, in one line: "Run `/before-you-build:tech-consult` first? It takes a few minutes and tells you if tech needs to look at anything." If the owner wants to skip it, carry on. Ask them to describe the idea in two or three sentences instead.
+- **If there is one,** use it. It has the title, the plan in brief, the verdict and the data storage tier (the `storage:` line).
+- **If there is none,** suggest running it first, in one line: "Run `/before-you-build:tech-consult` first? It takes a few minutes and tells you if tech needs to look at anything." If the owner wants to skip it, carry on. Ask them to describe the idea in two or three sentences instead. Then pick the data storage tier yourself, using the "Data storage" section of `../tech-consult/references/questions.md`. Never ask the owner about storage.
 
 ### 2. Use the template link
 
@@ -42,13 +44,16 @@ The template is private, so git must be signed in to GitHub. Check with `git ls-
 
 Keep everything inside the session's folder, so the owner never has to make folders or open Finder or a terminal.
 
+If the template is already downloaded, such as by the owner, skip items 1 and 2. Still do items 3 to 6.
+
 1. **Pick the project folder.** Download the template into a new subfolder of the session's folder, named after the project, such as `offsite-signup`. Never download it anywhere outside the session's folder.
    - Suggest the owner keeps one folder, such as `Prototypes` in their home folder, and starts every new-idea session there. That way all their projects live in one place. If the session is in their home folder, offer to make `Prototypes` and put the project inside it.
    - If the session's folder is already empty, or holds only `before-you-build.md`, download the template straight into it instead, with no subfolder.
 2. **Keep the template safe.** The owner only has read access, and the template must never change. Rename the `origin` remote to `template` and turn off pushing to it with `git remote set-url --push template DISABLED`. The project's own repo comes later from the tech team.
 3. **Move `before-you-build.md`** into the project folder, if it is outside it.
 4. **Read the template's instruction files:** `README.md`, `AGENTS.md` or `CLAUDE.md`, `INSTRUCTIONS.md`, and anything under `docs/` they point to. They were not loaded when this session started, so read them now and follow them for the rest of this skill.
-5. **Create the local settings file** the template describes, such as copying `.env.example` to `.env.local`. Fill in only the project name. Leave every key, secret and password as the template's placeholder. The tech team issues those.
+5. **Find the app folder.** The template names the one app the prototype is built in, such as `apps/web`. Use that folder. Do not rename it, add a second app, or move code out of it. The shared packages under `packages/`, such as sign-in and the design system, are not to be edited. If the template has no `apps/` folder yet, the app is the root folder.
+6. **Create the local settings file** the template describes, inside the app folder, such as copying `apps/web/.env.example` to `apps/web/.env.local`. Fill in only the project name. Leave every key, secret and password as the template's placeholder. The tech team issues those.
 
 ### 6. Fill in the paperwork
 
@@ -58,7 +63,7 @@ Keep everything inside the session's folder, so the owner never has to make fold
 
 ### 7. Get the starter running
 
-Install and start it the way the template says, such as `npm install` then `npm run dev`. Use the template's demo or mock mode, so it runs with no keys. Give the owner the local address to open, and say what they should see. If they seem to be on a phone or another device, say the address only opens on the computer running the session.
+Install and start it the way the template says, from the project's root folder, such as `npm ci` then `npm run dev`. Use the template's demo or mock mode, so it runs with no keys. Give the owner the local address to open, and say what they should see. If they seem to be on a phone or another device, say the address only opens on the computer running the session.
 
 If it fails, read the error and fix only setup problems, such as a missing install. If you cannot fix it, say what went wrong in one plain sentence and stop.
 
@@ -68,7 +73,11 @@ Find what the tech team must set up. The template usually has a list, such as "W
 
 - **Always:** a private repo for the project, named after it, in the company organisation, with the owner given write access. Their work stays on their computer until then.
 - **Always:** anything the template needs to run for real, such as hosting and sign-in.
-- **Only if the idea stores data:** the database.
+- **A database only if the storage tier is `database`.** Use the `storage:` line in `before-you-build.md`, or the tier you picked in step 1:
+  - `none`: no database.
+  - `json-file`: no database yet. The data file stays on the owner's computer, inside the app folder, and out of git. It needs a database before it is hosted. `ready-to-host` asks for that later.
+  - `database`: ask for one now, and say what data it holds, in a few words.
+  - `database-later`: do not ask yet. Mention that a database will be needed, and when, such as "when it moves to a trial with real users".
 - **Only if the idea uses AI:** the AI key.
 - **Later, when it is ready to share:** a web address. Mention it, but do not ask for it yet.
 
@@ -80,11 +89,12 @@ Then give the owner one Slack message in a code block, in Slack formatting: `*bo
 Heads-up: I'm starting a prototype from the starter template.
 
 *<Title>*: <the plan in brief, one sentence>
-*Use:* <demo / trial / working tool>
+*Use:* <demo / trial / working tool> · *Data:* <No database / JSON file for now / Database needed now / Database later>
 
 Please set up:
 • A private repo `<project name>`, with write access for me (GitHub: <their GitHub username, if known>)
 • <each other service, in plain words, such as "Sign-in client `offsite-signup` (details in the attached file)">
+• <For database only:> A database, for <what data, in a few words>
 
 <If the verdict is schedule-check:> I'll check with you before:
 • <the step>
@@ -97,10 +107,11 @@ Full check attached (before-you-build.md).
 Keep it under about 100 words, not counting the Slack message:
 
 - Their starter is running, and the address to open.
-- What works now, such as demo sign-in, and what waits for the tech team, such as saving real data.
+- What works now, such as demo sign-in, and what waits for the tech team, such as live sign-in.
+- How it keeps data, in one line from the storage tier, such as "It saves to a file on this computer for now." or "No database yet. I'll tell you when it needs one."
 - Their work is saved on this computer only, until the tech team creates the repo. Say "Tell me when the repo is ready, and I'll connect it."
 - The Slack message to post.
-- How to carry on: "To start building, open a new session and pick the `<project folder>` folder. Claude will then follow the template's rules from the start. Say 'run the app' to start it again."
+- How to carry on: "To start building, open a new session and pick the `<project folder>` folder. Claude will then follow the template's rules from the start. Say 'build it following before-you-build.md', so it builds the data storage the check describes. Say 'run the app' to start it again."
 - End with: "What should the first screen do?"
 
 ### When the repo is ready
@@ -114,4 +125,6 @@ If the owner says the tech team has created the repo, add it as the `origin` rem
 - Never connect the prototype to a company system or production anything.
 - Never install software without asking.
 - Never build features. Stop when the starter runs.
+- Never ask for a database unless the storage tier is `database`.
+- Build only inside the template's app folder. Never edit the shared packages.
 - Follow the template's rules over this skill's wording wherever they differ.

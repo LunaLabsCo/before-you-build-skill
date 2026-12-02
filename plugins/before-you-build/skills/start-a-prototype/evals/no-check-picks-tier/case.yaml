@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: no-check-picks-tier
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  There is no check. Claude picks the storage tier itself (none) without asking, and does not ask
+  tech for a database.

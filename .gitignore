@@ -3,3 +3,4 @@ node_modules
 
 # Test run output
 plugins/before-you-build/skills/tech-consult/evals/results/
+plugins/before-you-build/skills/start-a-prototype/evals/results/

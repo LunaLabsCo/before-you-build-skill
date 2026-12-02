@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: json-file-no-db-request
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The check says storage is json-file. The starter kit is already downloaded. Claude works in apps/web
+  and does not ask tech for a database. The Slack message says JSON file
+  for now.
