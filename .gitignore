@@ -4,3 +4,7 @@ node_modules
 # Test run output
 plugins/before-you-build/skills/tech-consult/evals/results/
 plugins/before-you-build/skills/start-a-prototype/evals/results/
+plugins/before-you-build/skills/ready-to-host/evals/results/
+
+# The owner's own check file, from running the skill in this folder
+/before-you-build.md

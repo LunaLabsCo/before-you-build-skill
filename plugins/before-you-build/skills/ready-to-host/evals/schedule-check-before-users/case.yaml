@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: schedule-check-before-users
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The check is schedule-check because personal phone numbers might be added. The hosting request
+  and the Slack message name that step, worded as a condition. Nothing says incomplete.

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: json-file-needs-db
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The app saves bookings to a JSON file. Hosting cannot keep a file, so the request asks tech for a
+  database, lists the bookings table and its fields, and gives the hosting root directory apps/web.
+  The owner gets one Slack message.
