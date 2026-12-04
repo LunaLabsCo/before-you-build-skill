@@ -1,6 +1,6 @@
 ---
 name: tech-consult
-description: Run the Bucket 1 "Before You Build" check on a prototype idea, before or during building. It works from the owner's idea, any brief or plan, and code if there is some. It asks the owner a few short questions, writes before-you-build.md, and gives a Slack heads-up for the tech team. Most prototypes get "go ahead". Use this whenever someone says "before you build", "bucket 1 check", "do I need a tech consult", or "should tech look at this". Also use it when someone is about to start a new vibe-coded prototype or app, or when a prototype is about to get real data, real users, people outside the company, or a tech-team system, even if they do not name the check.
+description: Run the Bucket 1 "Before You Build" check on a prototype idea, before or during building. It works from the owner's idea, any brief or plan, and code if there is some. It asks the owner a few short questions, writes before-you-build.md, and gives a Slack heads-up for the tech team. It runs in Claude Code or in a Slack thread. Most prototypes get "go ahead". Use this whenever someone says "before you build", "bucket 1 check", "do I need a tech consult", or "should tech look at this". Also use it when someone is about to start a new vibe-coded prototype or app, or when a prototype is about to get real data, real users, people outside the company, or a tech-team system, even if they do not name the check.
 ---
 
 # Before You Build
@@ -95,7 +95,7 @@ Work out the draft flag separately, whatever the result. The file is a draft whi
 
 ### 6. Write `before-you-build.md`
 
-Write it in the prototype's folder, using the template below. Change no other files.
+Write it in the prototype's folder, using the template below. Change no other files. If you are running in Slack, see "When you run in Slack" below.
 
 - If the folder is empty, that is fine. This becomes the first file of the project, and any agent that builds the prototype later can read it.
 - Fill in the owner. Use the name from the conversation. If there is none, run `git config user.name` and use that. If both are empty, leave it blank. Never ask the owner for it.
@@ -107,7 +107,7 @@ The coding agent that builds the prototype reads the data storage section, so ma
 
 ### 7. Tell the owner
 
-The owner is in a terminal and will pass this on in Slack, so make it easy to copy.
+The owner is in a terminal and will pass this on in Slack, so make it easy to copy. If you are running in Slack, see "When you run in Slack" below.
 
 First, a short note for the owner, about 80 words and never more than 120, not counting the Slack message or the line that says where to post it. Start with the verdict, with nothing before it. Keep each part to one short sentence, and leave out any part that has nothing to say:
 
@@ -139,6 +139,18 @@ Full check attached (before-you-build.md).
 ```
 
 Do not contact anyone yourself.
+
+## When you run in Slack
+
+The check can also run in Slack, when the owner tags Claude in a thread. The questions, verdicts, storage tiers and boundaries stay the same. These parts change, because there is no project folder and the owner reads your reply in the thread:
+
+- **What you have.** Read the thread and any files the owner attached, such as a brief or an earlier `before-you-build.md`. You may see only part of a long thread. So for a re-run, ask the owner to attach their current `before-you-build.md` rather than rely on older messages. There is no code to read unless the owner attaches or links it.
+- **The owner.** Use the name of the person who asked for the check. Do not run `git config`.
+- **Questions.** Ask them in one reply in the thread, as in steps 2 and 4. Use Slack formatting: `*bold*` with single asterisks, `•` for bullets, and no tables or headings.
+- **The file.** Always write `before-you-build.md` in your working folder first, as in step 6, then attach it to your reply. Files left only in your workspace are lost when the reply ends. If you cannot attach it, put the whole file in a code block at the end of the reply, so the owner can save it.
+- **The note.** Give the owner the same short note as in step 7, in Slack formatting. End it with what to do next: "Save the attached file into an empty folder for the prototype. Then open Claude Code there and say 'start the prototype'."
+- **The heads-up.** If the thread is in the shared channel from `references/questions.md`, the thread is the heads-up. Do not give a message to copy. Start the note with one line for tech, such as "*Heads-up for tech:* <Title>, <verdict>.", so the channel can see it at a glance. In any other channel or a direct message, give the heads-up from step 7 in a code block, and say "Post this in <the shared channel> and attach `before-you-build.md`."
+- **Contacting people.** Reply only in the thread you were tagged in. Do not mention or notify any person or group, and do not post anywhere else.
 
 ## Output template
 
@@ -238,4 +250,4 @@ Notes on the template:
 
 - Only write `before-you-build.md`. Do not start building the prototype as part of this check.
 - Never copy secrets, keys, or real personal data into the file. Describe them, such as "staff names and bank details".
-- Do not fill in the outcome section, approve anything, or message anyone.
+- Do not fill in the outcome section, approve anything, or message anyone. In Slack, reply only in the thread you were tagged in.
