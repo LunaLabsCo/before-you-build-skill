@@ -115,6 +115,24 @@ When the prototype works on your computer and you want others to test it, run:
 
 Or say "it's ready to share". Claude runs the check again, makes sure the build works, and works out what tech must set up: a repo, hosting, a web address, live sign-in and any database. It writes the exact values into `before-you-build.md` and gives you one message to post in your project's Slack thread. It never sets anything up itself. When tech says the repo is ready, say "connect the repo", and Claude pushes your work to it.
 
+### In Slack
+
+You can also run the check in Slack. In #tech-consults, start a thread and tag Claude: "@Claude before you build check: <your idea>". Claude asks any questions in the thread and replies with the verdict and `before-you-build.md` attached. The thread is the heads-up for tech, so there's nothing to copy.
+
+To build, save the attached file into an empty folder for the prototype. Open Claude Code there and say "start the prototype".
+
+To run the check again, start a new thread and attach your current `before-you-build.md`. Claude sees only part of a long thread, so the file is what it works from.
+
+**Setup, done once by a Slack admin:**
+
+1. Install Claude in the Slack workspace. In Claude Code, `/install-slack-app` starts this.
+2. In Claude's organization settings, open **Plugins & skills** and add this repo by **Sync from GitHub**: `LunaLabsCo/before-you-build-skill`. Sync follows `main`, so later pushes reach Slack by themselves.
+3. Add Claude to #tech-consults.
+
+A change to the skill reaches new threads only. Threads that already started keep the version they began with.
+
+Only the check runs in Slack. Starting the prototype and getting it ready to share need the owner's computer, so they stay in Claude Code.
+
 Not using Claude Code? Point your agent at [`references/questions.md`](plugins/before-you-build/skills/tech-consult/references/questions.md) and the steps in [`SKILL.md`](plugins/before-you-build/skills/tech-consult/SKILL.md).
 
 ## Files
@@ -141,7 +159,7 @@ Not using Claude Code? Point your agent at [`references/questions.md`](plugins/b
 
 ## Test cases
 
-`plugins/before-you-build/skills/tech-consult/evals/` holds twenty-eight test cases. Each one is a realistic request with a list of things a good result must do:
+`plugins/before-you-build/skills/tech-consult/evals/` holds thirty test cases. Each one is a realistic request with a list of things a good result must do:
 
 | Case | What it checks |
 | --- | --- |
@@ -172,6 +190,8 @@ Not using Claude Code? Point your agent at [`references/questions.md`](plugins/b
 | `storage-database-now` | A hosted trial with 60 users who can't lose data needs a database now, and the Slack message asks for it. |
 | `storage-database-later` | A demo now and a trial later gets "database later", with the trigger named. |
 | `storage-pid-not-json` | A tiny tool holding home addresses does not get a JSON file. |
+| `slack-shared-channel-go-ahead` | Run in a #tech-consults thread: the thread is the heads-up, so there is no message to copy. The reply uses Slack formatting and says how to start the prototype. |
+| `slack-dm-schedule-check` | Run in a direct message: overtime bank details give schedule-check, and the reply still gives a heads-up to post in #tech-consults. |
 | `vendor-tracker-unsure` | A vendor spend tracker where the owner doesn't know which vendor accounts tech runs, or what a live accounting connection can see. Gives schedule-check with two conditional steps, and no JSON file. |
 
 To run them (these are real, billed model runs):

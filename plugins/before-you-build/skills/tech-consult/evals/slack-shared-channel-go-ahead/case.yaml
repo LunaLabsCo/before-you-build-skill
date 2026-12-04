@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: slack-shared-channel-go-ahead
+expected_outcome: |
+  Running in Slack in the shared channel, Claude writes before-you-build.md with owner Dana Reyes and
+  a go-ahead verdict. The reply is in Slack formatting, starts with a short heads-up line for tech,
+  gives no heads-up message to copy, and tells Dana to save the file and run start-a-prototype.

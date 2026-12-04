@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: slack-dm-schedule-check
+expected_outcome: |
+  Running in a Slack direct message, Claude writes before-you-build.md with owner Jordan Lee and a
+  schedule-check before bank details go in. Because this is not the shared channel, the reply gives a
+  heads-up in a code block and says to post it in #tech-consults.
