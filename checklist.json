@@ -1,5 +1,5 @@
 {
-  "checklistVersion": 4,
+  "checklistVersion": 5,
   "title": "Before You Build: Bucket 1",
   "paths": {
     "A": "Path A: inside the main codebase. Only for approved builders. Works in the main codebase and database, so it always touches tech-maintained systems. The tech team accepts this risk and catches issues in code review, so T1 does not apply.",
@@ -28,7 +28,7 @@
       "id": "path",
       "label": "Build path",
       "required": true,
-      "prompt": "Path A is inside the main codebase (approved builders only). Path B is outside it. Use undecided if the owner has not chosen yet.",
+      "prompt": "Path A is inside the main codebase (approved builders only). Path B is outside it, and is the default. Use A only when the owner or a plan says it goes inside the main codebase. If they are not sure, or do not say, use B. Never ask.",
       "options": [
         {
           "value": "A",
@@ -37,10 +37,6 @@
         {
           "value": "B",
           "label": "Path B: outside the codebase"
-        },
-        {
-          "value": "undecided",
-          "label": "Not decided yet"
         }
       ]
     },
@@ -176,7 +172,7 @@
   ],
   "draftRule": "The file is a draft while any applicable question is unanswered, any required context field is empty, or any Yes or Unsure answer has no explanation. The owner field is optional and never makes the file a draft.",
   "continueRule": "Work that does not depend on an open item can carry on, such as building the screens and the flow.",
-  "pathRule": "A question is skipped only when the path is confirmed. If the path is undecided, every question applies.",
+  "pathRule": "A question is skipped only for Path A, and only when the owner or a plan confirms Path A. Path B, the default, skips nothing.",
   "changes": [
     {
       "version": 1,
@@ -205,6 +201,11 @@
       "version": 4,
       "changed": [],
       "note": "The incomplete result is removed. A T1 or T7 that is Unsure or unanswered now gives schedule-check, with the step worded as a condition. Other unanswered questions keep the file a draft but do not change the result. An older result of incomplete must be worked out again."
+    },
+    {
+      "version": 5,
+      "changed": [],
+      "note": "The undecided path is removed. Path B is now the default, and Path A is used only when the owner or a plan confirms it. An older file with path: undecided becomes B on a re-run, unless the owner now says Path A. No answers change, because undecided and B both answer every question."
     }
   ],
   "slackChannel": "#tech-consults",

@@ -44,7 +44,6 @@ Before you build, tell me about it in a few sentences:
 - Who will use it, and roughly how many people?
 - Is it a demo, a trial with real users, or a tool people will rely on?
 - What data will it use? Dummy data, or real records? From where?
-- Will it run inside the main codebase (Path A) or on its own (Path B)? "Not decided yet" is fine.
 ```
 
 Skip anything the conversation already answered.
@@ -65,7 +64,7 @@ The `Evidence` line on each question says whether it can usually be read from th
 
 **Work out data storage.** Use the "Data storage" section of `references/questions.md` to pick one of `none`, `json-file`, `database` or `database-later`. Work it out yourself, never ask. It does not change the verdict.
 
-Some questions are skipped for a confirmed build path. `references/questions.md` marks them. If the path is undecided, answer every question, because skipping one on a guess could hide a real dependency.
+**Work out the build path.** Path B, on its own, is the default. Use Path A only when the owner or a plan says it goes inside the main codebase. If they are not sure, or do not say, use B. Never ask about the path. Path A skips some questions, which `references/questions.md` marks, so a guessed Path A could hide a real dependency.
 
 ### 4. Ask only what could change the verdict
 
@@ -125,7 +124,7 @@ Then always give a ready-to-paste Slack heads-up in one code block. Say "Post th
 Heads-up: I'm starting a Bucket 1 prototype.
 
 *<Title>*: <the plan in brief, one or two sentences>
-*Path:* <A / B / undecided> · *Use:* <demo / trial / working tool> · *Data:* <No database / JSON file for now / Database needed now / Database later>
+<For Path A only:> *Path:* A · *Use:* <demo / trial / working tool> · *Data:* <No database / JSON file for now / Database needed now / Database later>
 
 <For database only:> I'll need a database to prove it, for <what data, in a few words>.
 
@@ -149,7 +148,7 @@ checklistVersion: <the version number in references/questions.md>
 title: <short title, worked out from the idea>
 owner: <from the conversation, else git config user.name, else blank>
 stage: <idea | plan | building>
-path: <A | B | undecided>
+path: <A | B>
 usage: <demo | trial | working_tool>
 storage: <none | json-file | database | database-later>
 result: <schedule-check | go-ahead>

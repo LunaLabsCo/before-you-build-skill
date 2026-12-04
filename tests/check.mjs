@@ -20,7 +20,7 @@ assert.equal(new Set(versions).size, versions.length, "each version appears once
 assert.deepEqual(Object.keys(c.paths).sort(), ["A", "B"], "paths are A and B");
 const pathField = c.context.find((f) => f.id === "path");
 assert.ok(pathField, "context asks for the path");
-assert.ok(pathField.options.some((o) => o.value === "undecided"), "the path can be undecided");
+assert.deepEqual(pathField.options.map((o) => o.value).sort(), ["A", "B"], "the path is A or B, with no undecided");
 assert.ok(c.pathRule, "there is a rule for skipped questions");
 
 // Questions.

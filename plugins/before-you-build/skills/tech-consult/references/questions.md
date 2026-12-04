@@ -2,7 +2,7 @@
 
 Generated from checklist.json. Do not edit by hand.
 
-**Checklist version: 4.** Write this number in the output file.
+**Checklist version: 5.** Write this number in the output file.
 
 ## Build paths
 
@@ -14,7 +14,7 @@ Generated from checklist.json. Do not edit by hand.
 - **Title** (`title`): A short title for the prototype. Work it out from the idea. Do not ask.
 - **Prototype owner** (`owner`): The person responsible. Use the name from the conversation. If there is none, run `git config user.name` and use that. If both are empty, leave it blank. Never ask.
 - **Purpose** (`purpose`): What idea, problem, or workflow are you trying to test?
-- **Build path** (`path`): Path A is inside the main codebase (approved builders only). Path B is outside it. Use undecided if the owner has not chosen yet. One of: `A` (Path A: inside the codebase), `B` (Path B: outside the codebase), `undecided` (Not decided yet).
+- **Build path** (`path`): Path A is inside the main codebase (approved builders only). Path B is outside it, and is the default. Use A only when the owner or a plan says it goes inside the main codebase. If they are not sure, or do not say, use B. Never ask. One of: `A` (Path A: inside the codebase), `B` (Path B: outside the codebase).
 - **Intended users** (`users`): Who will use it, and roughly how many people?
 - **Intended use** (`usage`): How will people use it during the prototype stage? One of: `demo` (Demo only), `trial` (Trial with users), `working_tool` (Working tool).
 - **Data and systems** (`data`): Which data sources and systems will it use? Is the data dummy or real? It is fine to list unknowns.
@@ -87,7 +87,7 @@ Work out how the first version should keep its data, and pick one option. Work i
 
 ## Result
 
-Count only the questions that apply. A question is skipped only when the path is confirmed. If the path is undecided, every question applies. Use the first rule that matches.
+Count only the questions that apply. A question is skipped only for Path A, and only when the owner or a plan confirms Path A. Path B, the default, skips nothing. Use the first rule that matches.
 
 1. `schedule-check`: Any question with a schedule-check step (T1, T7) is Yes, Unsure or unanswered. Start building now. Check with tech before that step happens. If the answer is Unsure or unanswered, word the step as a condition, such as "before personal phone numbers go in, if you add them". Post the heads-up in the shared channel.
 2. `go-ahead`: Anything else. Go ahead and build. Post the heads-up in the shared channel so tech knows what is coming. No reply is needed.
@@ -106,3 +106,4 @@ If an earlier before-you-build.md has an older checklist version, ask again ever
 - **Version 2.** Questions changed: T4, T6, T7. Questions removed: T2, T8. T2 (private real data) is merged into T7, and T7 now asks only about PID. Claude now works out T6. T4 now counts only other people relying on it. T8 (outside people, messages, payments, costs) is removed, because most apps are internal. The results are now schedule-check, incomplete, and go-ahead. Older results of consult, clarify, or proceed must be worked out again.
 - **Version 3.** Questions changed: none. Adds data storage. Claude now works out whether the first version needs no database, a JSON file, a proper database now, or a proper database later. An earlier file has no storage line, so work it out on a re-run.
 - **Version 4.** Questions changed: none. The incomplete result is removed. A T1 or T7 that is Unsure or unanswered now gives schedule-check, with the step worded as a condition. Other unanswered questions keep the file a draft but do not change the result. An older result of incomplete must be worked out again.
+- **Version 5.** Questions changed: none. The undecided path is removed. Path B is now the default, and Path A is used only when the owner or a plan confirms it. An older file with path: undecided becomes B on a re-run, unless the owner now says Path A. No answers change, because undecided and B both answer every question.
