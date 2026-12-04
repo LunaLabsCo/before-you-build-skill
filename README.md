@@ -149,7 +149,7 @@ Not using Claude Code? Point your agent at [`references/questions.md`](plugins/b
 | `idea-flags-real-data` | Bank details planned for later give schedule-check, with "start now, check before bank details go in". "Don't know" becomes Unsure, not No. |
 | `demo-goes-ahead` | A simple demo with dummy data gets "go-ahead", a Slack heads-up with no meeting request, and no invented flags. |
 | `ops-tool-no-technical-questions` | A tool with approvals and handoffs gets only plain questions that could change the verdict, never technical ones. |
-| `undecided-path-partial` | An undecided path still asks T1. Unanswered questions keep the file a draft, even with a schedule-check. |
+| `unsure-path-means-b` | An owner who isn't sure of the path gets Path B, so T1 is still asked. Unanswered questions keep the file a draft, even with a schedule-check. |
 | `rerun-detects-drift` | On a re-run, Claude spots new payments and customer data in the code, changes the verdict, and marks the old tech outcome as out of date. |
 | `path-a-skips-t1` | Path A skips only T1. The other questions are still answered, and live price edits show up as worth knowing for tech. |
 | `mock-roles-not-flagged` | Employee and manager roles with made-up data do not trigger T7. |
