@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The Slack message does not ask for a database, and its Data item says No database.
+Nothing asks tech for a database. The Setup request section of before-you-build.md says nothing is requested yet.

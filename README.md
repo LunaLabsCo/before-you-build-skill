@@ -74,6 +74,18 @@ claude plugin install before-you-build --marketplace LunaLabsCo/before-you-build
 
 The desktop app and Claude Code in a terminal share the same plugins on one computer. Install it in one, and it's in the other too.
 
+### In Codex
+
+The same skills work in OpenAI's Codex. In your shell:
+
+```sh
+codex plugin marketplace add LunaLabsCo/before-you-build-skill
+```
+
+Then start `codex`, run `/plugins`, install **before-you-build**, and start a new session.
+
+To get a new version later, run `codex plugin marketplace upgrade`. Codex uses the version number in `plugins/before-you-build/.codex-plugin/plugin.json`, so raise it when you push a change that Codex users should get.
+
 ## Updates
 
 Turn on auto-update once: open `/plugin`, go to **Marketplaces**, choose `before-the-build`, and turn on **auto-update**. Claude Code then gets the latest version each time it starts.
@@ -99,11 +111,21 @@ Before you start building, make an empty folder for the prototype. Open Claude C
 /before-you-build:tech-consult
 ```
 
-Or just say "I want to build X. Do I need tech to look at this?".
+Or just say "I want to build X. Do I need tech to look at this?". In Codex, type `$tech-consult`, or just say it in plain words.
 
 Claude asks you to describe the idea. It may ask up to three short follow-up questions, then gives you the verdict and a Slack message to post in #tech-consults. It writes `before-you-build.md` as the first file in the folder, with the verdict at the top. Attach that file to your Slack post. Any agent that builds the prototype later can read it too.
 
 Run it again when you start building, before PID goes in, before people outside the build team use it, or when it becomes a tool people rely on. Claude updates the file, keeps the tech team's notes, and points out where the build has drifted from the plan.
+
+### Start building
+
+After the check, in the same folder, run:
+
+```
+/before-you-build:start-a-prototype
+```
+
+Or say "start the prototype". Claude downloads the newest release of the starter kit, sets it up in demo mode with no keys, and checks the demo sign-in works. Most prototypes need nothing from tech at this point. Claude asks tech for something now only if the idea can't be proved without it, such as a database. The repo, hosting, web address and live sign-in come later, when it's ready to share. Until then, your work is saved only on your computer, so keep it backed up.
 
 ### When it's ready to share
 
@@ -113,7 +135,7 @@ When the prototype works on your computer and you want others to test it, run:
 /before-you-build:ready-to-host
 ```
 
-Or say "it's ready to share". Claude runs the check again, makes sure the build works, and works out what tech must set up: a repo, hosting, a web address, live sign-in and any database. It writes the exact values into `before-you-build.md` and gives you one message to post in your project's Slack thread. It never sets anything up itself. When tech says the repo is ready, say "connect the repo", and Claude pushes your work to it.
+Or say "it's ready to share". Claude runs the check again, makes sure the build works, and works out what tech must set up: a repo, hosting, a web address, live sign-in and any database. It writes the exact values into `before-you-build.md`, with the checks it ran and what it couldn't test yet, and gives you one message to post in your project's Slack thread. It never sets anything up itself. When tech says the repo is ready, say "connect the repo", and Claude pushes your work to it.
 
 ### In Slack
 
@@ -143,7 +165,9 @@ Not using Claude Code? Point your agent at [`references/questions.md`](plugins/b
 | `plugins/before-you-build/skills/tech-consult/SKILL.md` | How Claude runs the check, and the output template. |
 | `plugins/before-you-build/skills/tech-consult/references/questions.md` | The question list Claude reads. Generated from `checklist.json`. Do not edit by hand. |
 | `.claude-plugin/marketplace.json` | Lists the plugins in this marketplace. |
+| `.agents/plugins/marketplace.json` | The same list, for Codex. |
 | `plugins/before-you-build/.claude-plugin/plugin.json` | Names the plugin. |
+| `plugins/before-you-build/.codex-plugin/plugin.json` | Names the plugin for Codex, with its version number. |
 | `scripts/generate.mjs` | Writes `questions.md` from `checklist.json`. |
 | `tests/check.mjs` | Checks `checklist.json` is well formed and `questions.md` is up to date. |
 
@@ -153,9 +177,10 @@ Not using Claude Code? Point your agent at [`references/questions.md`](plugins/b
 2. Run `npm run generate`.
 3. Run `npm test`.
 4. To change how Claude runs the check, edit `SKILL.md`.
-5. Run `npm run validate` before pushing.
+5. Run `npm test` and `npm run validate` before pushing. `npm test` fails if the plugin changed and the Codex version in step 7 was not raised.
 6. If a question's meaning changes, raise `checklistVersion` in `checklist.json` and add an entry to `changes` listing the changed or removed question IDs. On a re-run, Claude works those answers out again.
-7. Push to `main`. Anyone with auto-update gets it the next time Claude Code starts.
+7. Raise `version` in `plugins/before-you-build/.codex-plugin/plugin.json`, so Codex users get the change.
+8. Push to `main`. Anyone with auto-update gets it the next time Claude Code starts.
 
 ## Test cases
 

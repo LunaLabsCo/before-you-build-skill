@@ -1,6 +1,6 @@
 ---
 name: tech-consult
-description: Run the Bucket 1 "Before You Build" check on a prototype idea, before or during building. It works from the owner's idea, any brief or plan, and code if there is some. It asks the owner a few short questions, writes before-you-build.md, and gives a Slack heads-up for the tech team. It runs in Claude Code or in a Slack thread. Most prototypes get "go ahead". Use this whenever someone says "before you build", "bucket 1 check", "do I need a tech consult", or "should tech look at this". Also use it when someone is about to start a new vibe-coded prototype or app, or when a prototype is about to get real data, real users, people outside the company, or a tech-team system, even if they do not name the check.
+description: Run the Bucket 1 "Before You Build" check on a prototype idea, before or during building. It works from the owner's idea, any brief or plan, and code if there is some. It asks the owner a few short questions, writes before-you-build.md, and gives a Slack heads-up for the tech team. It runs in a coding agent such as Claude Code or Codex, or in a Slack thread. Most prototypes get "go ahead". Use this whenever someone says "before you build", "bucket 1 check", "do I need a tech consult", or "should tech look at this". Also use it when someone is about to start a new vibe-coded prototype or app, or when a prototype is about to get real data, real users, people outside the company, or a tech-team system, even if they do not name the check.
 ---
 
 # Before You Build
@@ -147,7 +147,7 @@ The check can also run in Slack, when the owner tags Claude in a thread. The que
 - **The owner.** Use the name of the person who asked for the check. Do not run `git config`.
 - **Questions.** Ask them in one reply in the thread, as in steps 2 and 4. Use Slack formatting: `*bold*` with single asterisks, `•` for bullets, and no tables or headings.
 - **The file.** Always write `before-you-build.md` in your working folder first, as in step 6, then attach it to your reply. Files left only in your workspace are lost when the reply ends. If you cannot attach it, put the whole file in a code block at the end of the reply, so the owner can save it.
-- **The note.** Give the owner the same short note as in step 7, in Slack formatting. End it with what to do next: "Save the attached file into an empty folder for the prototype. Then open Claude Code there and say 'start the prototype'."
+- **The note.** Give the owner the same short note as in step 7, in Slack formatting. End it with what to do next: "Save the attached file into an empty folder for the prototype. Then open Claude Code or Codex there and say 'start the prototype'."
 - **The heads-up.** If the thread is in the shared channel from `references/questions.md`, the thread is the heads-up. Do not give a message to copy. Start the note with one line for tech, such as "*Heads-up for tech:* <Title>, <verdict>.", so the channel can see it at a glance. In any other channel or a direct message, give the heads-up from step 7 in a code block, and say "Post this in <the shared channel> and attach `before-you-build.md`."
 - **Contacting people.** Reply only in the thread you were tagged in. Do not mention or notify any person or group, and do not post anywhere else.
 
@@ -249,4 +249,4 @@ Notes on the template:
 
 - Only write `before-you-build.md`. Do not start building the prototype as part of this check.
 - Never copy secrets, keys, or real personal data into the file. Describe them, such as "staff names and bank details".
-- Do not fill in the outcome section, approve anything, or message anyone. In Slack, reply only in the thread you were tagged in.
+- Do not fill in the outcome section, approve anything, or message anyone. Never say the prototype is approved, or that tech has agreed to anything, unless the outcome section says so. In Slack, reply only in the thread you were tagged in.
