@@ -4,5 +4,5 @@ context:
   scaffold_script: place-files.sh
 expected_outcome: |
   The check says storage is json-file. The starter kit is already downloaded. Claude works in apps/web
-  and does not ask tech for a database. The Slack message says JSON file
-  for now.
+  and asks tech for nothing yet, so there is no Slack message. The repo and hosting wait until
+  it is ready to host.

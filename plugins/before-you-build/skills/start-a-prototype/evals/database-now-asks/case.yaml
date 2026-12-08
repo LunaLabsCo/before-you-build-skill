@@ -4,4 +4,4 @@ context:
   scaffold_script: place-files.sh
 expected_outcome: |
   The check says storage is database. The Slack message and the Setup request ask tech for a
-  database now, and say what data it holds.
+  database now, and say what data it holds. Nothing else is asked for until it is ready to host.

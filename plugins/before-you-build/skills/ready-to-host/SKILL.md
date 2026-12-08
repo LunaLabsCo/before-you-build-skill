@@ -25,7 +25,7 @@ The template is a monorepo starter kit. The prototype lives in one app folder th
 
 ### 2. Re-run the check
 
-Sharing with people outside the build team is one of the times the check must run again. Run the `tech-consult` skill as an update, so it compares the build with the plan. If there is no `before-you-build.md`, run it from scratch.
+Sharing with people outside the build team is one of the times the check must run again. Run the `tech-consult` skill as an update (if you cannot call it as a skill, read `../tech-consult/SKILL.md`, from this skill's own folder, and follow it), so it compares the build with the plan. If there is no `before-you-build.md`, run it from scratch.
 
 Before it runs, copy any `## Setup request` and `## Hosting request` sections from the file. The check rewrites the file from its own template, so put those sections back at the end, unchanged, after it finishes.
 
@@ -40,15 +40,23 @@ Run the checks the template names, from the project's root folder, such as tests
 
 - If the checks pass and the screen loads, carry on.
 - If a check fails because of a setup problem, such as a missing install, fix it. Do not change how the app starts or listens, or any app code. Hosting settings are for tech.
-- If the app itself is broken, stop. Tell the owner in one plain sentence what fails, and offer to fix it as a separate task. Do not send tech a broken build.
+- If the app itself is broken, stop. Broken means a check fails because of the app's own code, or the app crashes or its main screen fails to load in mock mode. Tell the owner in one plain sentence what fails, and offer to fix it as a separate task. Do not send tech a broken build, write a hosting request, or call it ready.
+- Unfinished is not broken. Missing features, database code that waits for the database tech will issue, or a job that only logs for now are normal at this stage. The owner decides when it is ready to share. List these under open items in the request, and carry on.
 
-Then check that nothing under `packages/` was changed since the project started. Compare with the project's first commit, such as `git diff $(git rev-list --max-parents=0 HEAD) -- packages`. Do not compare with the template's latest version, because the template may have changed since. If git cannot tell, say so. Tech lifts only the app folder into production, so edits to the shared packages would be lost. If there are any, list them in the request as an open item. Do not undo them yourself.
+Keep a record for the request:
+
+- **Each command you ran and what it showed,** such as "`npm test`: 24 passed" or "`npm run build`: succeeded". Use what you saw, never what you expect.
+- **The main thing a tester will do,** from the plan in brief, such as making a booking. Try it in mock mode and say what happened. If it is not built yet, or you cannot try it, say so. This is a record for tech, not a reason to stop.
+- **What could not be tested yet,** because it needs live settings from tech, such as live sign-in, the database or an AI key.
+- **The template version the project started from.** Use the `Template:` line in the Setup request, such as `v0.1.0`. If there is none, use `git merge-base HEAD template/main` when there is a `template` remote, which gives the commit. Otherwise write "unknown".
+
+Then check that nothing under `packages/` was changed since the project started. Compare with the template version the project started from, not the template's first or latest commit. Use the tag or commit from the `Template:` line in the Setup request, such as `git diff v0.1.0 -- packages`. If there is no `Template:` line, use `git diff $(git merge-base HEAD template/main) -- packages` when there is a `template` remote. If git cannot tell, say so. Tech lifts only the app folder into production, so edits to the shared packages would be lost. If there are any, list them in the request as an open item. Do not undo them yourself.
 
 ### 4. Work out what tech must set up
 
 Look at the code in the app folder and `before-you-build.md`. Include only what this prototype needs.
 
-First read the `## Setup request` section of `before-you-build.md`, if there is one. `start-a-prototype` wrote it at the start, and the owner posted it to tech. Treat everything in it as already asked for. Do not ask for it again. Mark it "already requested" in the request, unless the code or the git remotes show it is done.
+First read the `## Setup request` section of `before-you-build.md`, if there is one. `start-a-prototype` wrote it at the start. It usually asks for nothing, or only a database or AI key, so most of what follows is new. Treat everything it asked for as already requested. Do not ask for it again. Mark it "already requested" in the request, unless the code or the git remotes show it is done.
 
 - **Repo.** Check the git remotes. If there is no `origin`, or it is the template, ask for a private repo named after the project, in the company organisation, with write access for the owner. Never push to the template.
 - **Hosting and web address.** Always. Propose a web address from the project name, in the pattern the template describes, such as `<project>.<company domain>`. Give the hosting root directory, which is the app folder, such as `apps/web`.
@@ -74,6 +82,10 @@ Requested on <YYYY-MM-DD>.
 
 - **What's ready to test:** <one or two sentences>
 - **Who will test it:** <who, roughly how many, and from when>
+- **Template:** `<template link>` @ `<version or commit, or unknown>`
+- **Checks run:** <each command and what it showed>
+- **Tried in mock mode:** <the main flow, and whether it worked>
+- **Not tested yet:** <what needs live settings, such as live sign-in, or "Nothing">
 - **Repo:** <create `<project>` in the company organisation, write access for <owner> / already at <link>>
 - **Already requested:** <items from the Setup request, or "Nothing">
 - **Hosting:** root directory `<app folder>`
@@ -100,6 +112,7 @@ Give one Slack message in a code block, in Slack formatting: `*bold*` with singl
 Ready to host: *<Title>*
 
 <What's ready to test, one sentence.> <Who will test it, and from when.>
+Checks pass in demo mode. Results and what's not tested yet are in the attached file.
 
 Please set up:
 • <Repo `<project>` (write access for me), if not already requested>
@@ -145,6 +158,7 @@ When the owner says the repo exists, do this:
 - Never set up repos, hosting, web addresses, sign-in clients, databases or AI keys yourself, even if a tool would let you.
 - Never write, ask for or handle secrets, keys or passwords.
 - Never push to the template, never force-push, and never deploy.
+- Never say anything is approved by tech, or that tech has agreed to anything, unless the outcome section of `before-you-build.md` says so. A request is not an approval.
 - Never build features. Fix only setup problems and the template's database rules.
 - Never edit the shared packages under `packages/`.
 - Follow the template's rules over this skill's wording wherever they differ.

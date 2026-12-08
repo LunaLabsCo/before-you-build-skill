@@ -1,0 +1,14 @@
+{
+  "name": "before-you-build",
+  "version": "1.0.0",
+  "description": "Before You Build: checks a Bucket 1 prototype and says whether to talk to the tech team early. Also starts a prototype from the starter kit and gets it ready to host.",
+  "author": {
+    "name": "Before the Build"
+  },
+  "repository": "https://github.com/LunaLabsCo/before-you-build-skill",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Before You Build",
+    "shortDescription": "Check a prototype idea, start it from the starter kit, and get it ready to host"
+  }
+}
